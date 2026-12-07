@@ -625,7 +625,12 @@ export default class WDCReader {
             .reduce((acc, section) => acc + section.recordDataSize, 0);
         sections.forEach((section) => {
             const {
-                header, isZeroed, records, idList, offsetMap, relationshipMap,
+                header,
+                isZeroed,
+                records,
+                idList,
+                offsetMap,
+                relationshipMap,
             } = section;
 
             const prevRecordDataSize = sections

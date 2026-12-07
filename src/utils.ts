@@ -68,7 +68,8 @@ export const resolveCDNHost = async (
 
     const resolved = latencies
         .filter((result): result is PromiseFulfilledResult<{
-            host: string, latency: number,
+            host: string,
+            latency: number,
         }> => result.status === 'fulfilled')
         .map((result) => result.value)
         .sort((a, b) => a.latency - b.latency);

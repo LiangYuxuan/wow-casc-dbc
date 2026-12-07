@@ -126,7 +126,11 @@ export default class DBDParser {
         columnsChunk.forEach((line) => {
             const match = PATTERN_COLUMN.exec(line);
             if (match) {
-                const [, type, , name] = match;
+                const [
+                    ,
+                    type, ,
+                    name,
+                ] = match;
                 this.definitions.set(name.replace('?', ''), type);
             }
         });

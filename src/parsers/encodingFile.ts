@@ -150,7 +150,11 @@ const parseEncodingFile = (inputBuffer: Buffer, eKey: string, cKey: string): Enc
     }
 
     return {
-        eSpec, cKey2FileSize, cKey2EKey, eKey2ESpecIndex, eKey2FileSize,
+        eSpec,
+        cKey2FileSize,
+        cKey2EKey,
+        eKey2ESpecIndex,
+        eKey2FileSize,
     };
 };
 

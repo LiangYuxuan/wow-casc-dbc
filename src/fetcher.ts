@@ -178,7 +178,10 @@ export const getDataFile = async (
     }
 
     const downloadBuffer = await downloadFile(prefixes, 'data', key, {
-        partialOffset, partialLength, showProgress, showAttemptFail,
+        partialOffset,
+        partialLength,
+        showProgress,
+        showAttemptFail,
     });
     if ((partialOffset === undefined && partialLength === undefined) || name !== undefined) {
         await fs.mkdir(path.resolve(CACHE_ROOT, dir), { recursive: true });
@@ -195,9 +198,11 @@ export const getConfigFile = async (
     prefixes: string[],
     key: string,
     {
-        showProgress, showAttemptFail,
+        showProgress,
+        showAttemptFail,
     }: {
-        showProgress?: boolean, showAttemptFail?: boolean,
+        showProgress?: boolean,
+        showAttemptFail?: boolean,
     } = {},
 ): Promise<string> => {
     const downloadBuffer = await downloadFile(prefixes, 'config', key, { showProgress, showAttemptFail });
